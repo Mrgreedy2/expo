@@ -1,0 +1,31 @@
+export const colors = {
+  background: '#0A0A20',
+  surface: '#151536',
+  surfaceAlt: '#1E1E48',
+  navy: '#12122E',
+  navySoft: '#1E1E48',
+  accent: '#6C6BFF',
+  accentSoft: 'rgba(108, 107, 255, 0.18)',
+  emerald: '#6C6BFF',
+  emeraldSoft: 'rgba(108, 107, 255, 0.18)',
+  text: '#FFFFFF',
+  textMuted: '#9C9CC4',
+  border: 'rgba(255, 255, 255, 0.10)',
+  positive: '#5BE49B',
+  negative: '#FF7A8A',
+  warning: '#FBBF24',
+  cardLight: '#F2EDFB',
+  cardLightText: '#161436',
+  cardLightMuted: '#6B6790',
+  cardBlue: '#5C6BFF',
+  cardLilac: '#CDBEE6',
+  glow: 'rgba(108, 107, 255, 0.22)',
+  glowSoft: 'rgba(160, 120, 255, 0.16)',
+};
+
+export const radius = {
+  sm: 12,
+  md: 18,
+  lg: 26,
+  pill: 999,
+};
