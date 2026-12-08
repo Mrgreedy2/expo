@@ -46,8 +46,10 @@ export default function SignUp() {
           <Logo />
           <h1 style={{ marginTop: 22 }}>Check your email</h1>
           <p className="muted">
-            We created your wallet with a zero balance. Verify your email to sign in. In Sandbox mode
-            the verification link is shown here instead of being emailed.
+            We created your wallet with a zero balance.{' '}
+            {created.sandboxVerification
+              ? 'Verify your email to sign in. In Sandbox mode the verification link is shown here instead of being emailed.'
+              : 'Check your email for the verification link, then sign in.'}
           </p>
           {created.sandboxVerification ? (
             <div className="notice" style={{ marginBottom: 18 }}>

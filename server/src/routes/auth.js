@@ -20,6 +20,7 @@ import {
 } from '../lib/auth.js';
 import { HttpError, asyncHandler } from '../lib/http.js';
 import { walletSnapshot } from '../lib/ledger.js';
+import { isEmailDeliveryEnabled, sendMail } from '../lib/mailer.js';
 
 export const authRouter = express.Router();
 
@@ -62,6 +63,26 @@ async function issueToken(db, userId, kind, minutes) {
 function sandboxLink(path, token) {
   const base = process.env.APP_BASE_URL ?? '';
   return `${base}${path}?token=${token}`;
+}
+
+async function deliverLink({ email, path, token, subject, intro }) {
+  const url = sandboxLink(path, token);
+  if (!isEmailDeliveryEnabled()) {
+    console.log(`[sandbox] ${subject} for ${email}: ${url}`);
+    return { sandbox: { token, url }, failed: false };
+  }
+  try {
+    await sendMail({
+      to: email,
+      subject,
+      text: `${intro}\n\n${url}`,
+      html: `<p>${intro}</p><p><a href="${url}">${url}</a></p>`,
+    });
+    return { sandbox: null, failed: false };
+  } catch (error) {
+    console.error(`[email] ${subject} to ${email} failed: ${error.message}`);
+    return { sandbox: null, failed: true };
+  }
 }
 
 authRouter.post(
@@ -109,14 +130,21 @@ authRouter.post(
       return { user, token };
     });
 
-    console.log(`[sandbox] Verification link for ${email}: ${sandboxLink('/verify', result.token)}`);
+    const delivery = await deliverLink({
+      email,
+      path: '/verify',
+      token: result.token,
+      subject: 'Verify your Revolt Bank Wallet email',
+      intro: 'Confirm this email address to start using your Revolt Bank Wallet.',
+    });
 
     res.status(201).json({
-      message: 'Account created. Verify your email to start using the wallet.',
-      sandboxVerification: {
-        token: result.token,
-        url: sandboxLink('/verify', result.token),
-      },
+      message: delivery.failed
+        ? 'Account created, but we could not send the verification email. Use resend verification to try again.'
+        : delivery.sandbox
+          ? 'Account created. Verify your email to start using the wallet.'
+          : 'Account created. We sent a verification link to your email.',
+      ...(delivery.sandbox ? { sandboxVerification: delivery.sandbox } : {}),
     });
   })
 );
@@ -149,8 +177,21 @@ authRouter.post(
       return res.json({ message: 'If the account needs verification, a new link has been created.' });
     }
     const token = await issueToken(db, rows[0].id, 'verify', 60 * 24);
-    console.log(`[sandbox] Verification link for ${email}: ${sandboxLink('/verify', token)}`);
-    return res.json({ message: 'Verification link created.', sandboxVerification: { token, url: sandboxLink('/verify', token) } });
+    const delivery = await deliverLink({
+      email,
+      path: '/verify',
+      token,
+      subject: 'Verify your Revolt Bank Wallet email',
+      intro: 'Confirm this email address to start using your Revolt Bank Wallet.',
+    });
+    return res.json({
+      message: delivery.failed
+        ? 'We could not send the verification email. Try again in a moment.'
+        : delivery.sandbox
+          ? 'Verification link created.'
+          : 'We sent a new verification link to your email.',
+      ...(delivery.sandbox ? { sandboxVerification: delivery.sandbox } : {}),
+    });
   })
 );
 
@@ -247,10 +288,21 @@ authRouter.post(
       return res.json({ message: 'If the account exists, a reset link has been created.' });
     }
     const token = await issueToken(db, rows[0].id, 'reset', 60);
-    console.log(`[sandbox] Password reset link for ${email}: ${sandboxLink('/reset', token)}`);
+    const delivery = await deliverLink({
+      email,
+      path: '/reset',
+      token,
+      subject: 'Reset your Revolt Bank Wallet password',
+      intro:
+        'Use this link to set a new password for your Revolt Bank Wallet account. It expires in one hour.',
+    });
     return res.json({
-      message: 'Password reset link created.',
-      sandboxReset: { token, url: sandboxLink('/reset', token) },
+      message: delivery.failed
+        ? 'We could not send the reset email. Try again in a moment.'
+        : delivery.sandbox
+          ? 'Password reset link created.'
+          : 'If the account exists, we sent a password reset link to that email.',
+      ...(delivery.sandbox ? { sandboxReset: delivery.sandbox } : {}),
     });
   })
 );
