@@ -72,7 +72,9 @@ export function HomeScreen({ onNavigate }: { onNavigate: (tab: TabKey) => void }
           accessibilityLabel="Send money"
           onPress={() => onNavigate('send')}
           style={styles.action}>
-          <Text style={styles.actionIcon}>→</Text>
+          <View style={styles.actionIconWrap}>
+            <Text style={styles.actionIcon}>→</Text>
+          </View>
           <Text style={styles.actionLabel}>Send money</Text>
         </Pressable>
         <Pressable
@@ -80,7 +82,9 @@ export function HomeScreen({ onNavigate }: { onNavigate: (tab: TabKey) => void }
           accessibilityLabel="My cards"
           onPress={() => onNavigate('cards')}
           style={styles.action}>
-          <Text style={styles.actionIcon}>▭</Text>
+          <View style={styles.actionIconWrap}>
+            <Text style={styles.actionIcon}>▭</Text>
+          </View>
           <Text style={styles.actionLabel}>My cards</Text>
         </Pressable>
         <Pressable
@@ -88,7 +92,9 @@ export function HomeScreen({ onNavigate }: { onNavigate: (tab: TabKey) => void }
           accessibilityLabel="Activity"
           onPress={() => onNavigate('activity')}
           style={styles.action}>
-          <Text style={styles.actionIcon}>≡</Text>
+          <View style={styles.actionIconWrap}>
+            <Text style={styles.actionIcon}>≡</Text>
+          </View>
           <Text style={styles.actionLabel}>Activity</Text>
         </Pressable>
       </View>
@@ -123,27 +129,35 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 999,
-    backgroundColor: colors.emeraldSoft,
+    backgroundColor: colors.accentSoft,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { color: colors.emerald, fontWeight: '800', fontSize: 13 },
+  avatarText: { color: colors.accent, fontWeight: '800', fontSize: 13 },
   actions: { flexDirection: 'row', gap: 10 },
   action: {
     flex: 1,
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
     paddingVertical: 14,
     borderRadius: radius.md,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
   },
-  actionIcon: { fontSize: 18, color: colors.emerald, fontWeight: '800' },
+  actionIconWrap: {
+    width: 34,
+    height: 34,
+    borderRadius: 12,
+    backgroundColor: colors.accentSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  actionIcon: { fontSize: 16, color: colors.accent, fontWeight: '800' },
   actionLabel: { fontSize: 12, fontWeight: '600', color: colors.text },
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   sectionTitle: { fontSize: 16, fontWeight: '800', color: colors.text },
-  sectionLink: { fontSize: 12, fontWeight: '700', color: colors.emerald },
+  sectionLink: { fontSize: 12, fontWeight: '700', color: colors.accent },
   list: {
     backgroundColor: colors.surface,
     borderRadius: radius.md,

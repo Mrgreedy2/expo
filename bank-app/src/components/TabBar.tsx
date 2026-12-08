@@ -24,7 +24,7 @@ export function TabBar({ active, onChange }: Props) {
     <View style={styles.bar}>
       {tabs.map((tab) => {
         const isActive = tab.key === active;
-        const color = isActive ? colors.accent : colors.textMuted;
+        const color = isActive ? '#FFFFFF' : colors.textMuted;
 
         return (
           <Pressable
@@ -32,8 +32,8 @@ export function TabBar({ active, onChange }: Props) {
             accessibilityRole="button"
             accessibilityLabel={tab.label}
             onPress={() => onChange(tab.key)}
-            style={[styles.tab, isActive && styles.tabActive]}>
-            {tab.icon(color)}
+            style={styles.tab}>
+            <View style={[styles.iconWrap, isActive && styles.iconWrapActive]}>{tab.icon(color)}</View>
             <Text style={[styles.label, { color }]}>{tab.label}</Text>
           </Pressable>
         );
@@ -46,26 +46,34 @@ const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingTop: 10,
-    paddingBottom: 14,
-    backgroundColor: colors.surface,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
+    gap: 2,
+    marginHorizontal: 14,
+    marginBottom: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
+    backgroundColor: '#101028',
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.lg,
   },
   tab: {
     flex: 1,
     alignItems: 'center',
     gap: 4,
-    paddingVertical: 6,
-    borderRadius: radius.md,
+    paddingVertical: 2,
   },
-  tabActive: {
-    backgroundColor: colors.accentSoft,
+  iconWrap: {
+    width: 40,
+    height: 34,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconWrapActive: {
+    backgroundColor: colors.accent,
   },
   label: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '600',
   },
 });

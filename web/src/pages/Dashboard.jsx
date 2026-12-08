@@ -41,9 +41,8 @@ export default function Dashboard() {
         <div>
           <span className="eyebrow">Overview</span>
           <h1 className="display">Balance dashboard</h1>
-          <p>
-            Welcome back, {firstName}. Your wallet is running in sandbox mode, so all money is
-            simulated.
+          <p dir="rtl" style={{ textAlign: 'left' }}>
+            مرحبًا بعودتك، {firstName}. محفظتك تعمل في الوضع التجريبي، وكل الأموال محاكاة.
           </p>
         </div>
       </div>

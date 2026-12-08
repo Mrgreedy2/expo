@@ -47,10 +47,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badgeIn: {
-    backgroundColor: colors.emeraldSoft,
+    backgroundColor: colors.accentSoft,
   },
   badgeOut: {
-    backgroundColor: '#EEF2F8',
+    backgroundColor: colors.surfaceAlt,
   },
   badgeText: {
     fontSize: 15,

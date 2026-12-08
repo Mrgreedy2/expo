@@ -25,6 +25,7 @@ export function LoginScreen() {
 
   return (
     <View style={styles.container}>
+      <View pointerEvents="none" style={styles.glow} />
       <View style={styles.brandRow}>
         <View style={styles.logo}>
           <Text style={styles.logoText}>R</Text>
@@ -76,10 +77,20 @@ export function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.navy,
+    backgroundColor: colors.background,
     paddingHorizontal: 26,
     paddingTop: 64,
     paddingBottom: 32,
+    overflow: 'hidden',
+  },
+  glow: {
+    position: 'absolute',
+    top: -120,
+    right: -100,
+    width: 300,
+    height: 300,
+    borderRadius: 999,
+    backgroundColor: colors.glow,
   },
   brandRow: {
     flexDirection: 'row',

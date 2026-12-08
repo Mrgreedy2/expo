@@ -78,6 +78,9 @@ export default function SignIn() {
         <p className="hint" style={{ marginTop: 12 }}>
           Sandbox demo customer: <strong>demo@revoltwallet.test</strong> / <strong>DemoPass123!</strong>
         </p>
+        <p className="hint" style={{ marginTop: 12 }}>
+          Owner admin portal: <Link to="/admin/login">Sign in as owner</Link>
+        </p>
       </div>
     </div>
   );

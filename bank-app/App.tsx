@@ -19,7 +19,9 @@ function Root() {
   return (
     <View style={styles.outer}>
       <View style={styles.frame}>
-        <StatusBar style={user ? 'dark' : 'light'} />
+        <View pointerEvents="none" style={styles.glowTop} />
+        <View pointerEvents="none" style={styles.glowBottom} />
+        <StatusBar style="light" />
         {user ? (
           <>
             <View style={styles.body}>
@@ -48,7 +50,25 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  outer: { flex: 1, backgroundColor: '#DFE5F0', alignItems: 'center' },
-  frame: { flex: 1, width: '100%', maxWidth: 480, backgroundColor: colors.background },
+  outer: { flex: 1, backgroundColor: '#05050F', alignItems: 'center' },
+  frame: { flex: 1, width: '100%', maxWidth: 480, backgroundColor: colors.background, overflow: 'hidden' },
+  glowTop: {
+    position: 'absolute',
+    top: -140,
+    right: -110,
+    width: 320,
+    height: 320,
+    borderRadius: 999,
+    backgroundColor: colors.glow,
+  },
+  glowBottom: {
+    position: 'absolute',
+    bottom: -160,
+    left: -130,
+    width: 340,
+    height: 340,
+    borderRadius: 999,
+    backgroundColor: colors.glowSoft,
+  },
   body: { flex: 1 },
 });
