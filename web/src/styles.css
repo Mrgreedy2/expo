@@ -5,15 +5,21 @@
   --emerald-bright: #10b981;
   --emerald-soft: #e6f6ef;
   --ink: #0b1b33;
-  --muted: #5a6b84;
-  --line: #e1e8e6;
-  --bg: #f4f7f6;
-  --surface: #ffffff;
+  --muted: #64705f;
+  --line: #e6dfcd;
+  --bg: #f7f2e6;
+  --surface: #fffdf8;
   --danger: #d92d20;
   --warning: #b54708;
+  --forest: #0c2e24;
+  --forest-deep: #08211b;
+  --teal: #0b2b2a;
+  --gold: #c8a96a;
+  --mint: #a9d6c1;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --radius: 20px;
   --radius-sm: 12px;
-  --shadow: 0 18px 40px rgba(11, 27, 51, 0.08);
+  --shadow: 0 18px 40px rgba(12, 46, 36, 0.08);
 }
 
 * {
@@ -346,9 +352,30 @@ textarea.input {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  background: var(--forest);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.topbar .brand {
+  color: #f7f2e6;
+}
+
+.topbar .brand small {
+  color: #9fd3b6;
+}
+
+.topbar .avatar {
+  background: rgba(255, 255, 255, 0.12);
+  color: #eadfc6;
+}
+
+.topbar .btn-ghost {
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #f3ecdd;
+}
+
+.topbar .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .topbar-inner {
@@ -435,6 +462,74 @@ textarea.input {
   margin-top: 6px;
 }
 
+.dashboard-head {
+  padding: 8px 0 2px;
+}
+
+.dashboard-head p {
+  max-width: 52ch;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8c7a52;
+  margin-bottom: 10px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(30px, 3.6vw, 40px);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: #10281f;
+}
+
+.display-sm {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+  color: #10281f;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 34px 20px 30px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.empty-state strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 19px;
+  color: #10281f;
+}
+
+.empty-state span {
+  max-width: 34ch;
+}
+
+.empty-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  background: #f1ead9;
+  color: #7d6b44;
+}
+
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -482,6 +577,7 @@ textarea.input {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 22px;
+  box-shadow: 0 22px 44px -38px rgba(12, 46, 36, 0.45);
 }
 
 .card-head {
@@ -499,69 +595,195 @@ textarea.input {
 
 .balance-grid {
   display: grid;
-  gap: 16px;
+  gap: 18px;
   grid-template-columns: 1fr;
 }
 
-.balance-panel {
-  border-radius: 26px;
-  padding: 24px;
-  color: #fff;
-  background: linear-gradient(140deg, #0b1b33 0%, #16324f 60%, #0d3d33 100%);
+.balance-card {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  min-height: 190px;
+  border-radius: 24px;
+  padding: 26px;
+  min-height: 218px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 22px;
+  color: #f7f2e6;
 }
 
-.balance-panel.aed {
-  background: linear-gradient(140deg, #0e9f6e 0%, #0b7f59 55%, #0b5f47 100%);
+.balance-card--primary {
+  background:
+    radial-gradient(120% 110% at 100% 0%, rgba(169, 214, 193, 0.14), transparent 58%),
+    linear-gradient(158deg, #0f3b3d 0%, var(--teal) 58%, #07201f 100%);
+  border: 1px solid rgba(169, 214, 193, 0.22);
+  box-shadow: 0 26px 50px -34px rgba(7, 32, 31, 0.85);
 }
 
-.balance-panel::after {
+.balance-card--aed {
+  background:
+    radial-gradient(120% 110% at 100% 0%, rgba(200, 169, 106, 0.16), transparent 58%),
+    linear-gradient(158deg, #1a4a30 0%, #103626 58%, var(--forest-deep) 100%);
+  border: 1px solid rgba(200, 169, 106, 0.42);
+  box-shadow: 0 26px 50px -34px rgba(8, 33, 27, 0.85);
+}
+
+.balance-art {
+  position: absolute;
+  right: -96px;
+  bottom: -156px;
+  width: 320px;
+  height: 320px;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 214, 193, 0.18);
+  box-shadow:
+    0 0 0 36px rgba(169, 214, 193, 0.05),
+    0 0 0 78px rgba(169, 214, 193, 0.035);
+  pointer-events: none;
+}
+
+.balance-card--aed .balance-art {
+  border-color: rgba(200, 169, 106, 0.24);
+  box-shadow:
+    0 0 0 36px rgba(200, 169, 106, 0.06),
+    0 0 0 78px rgba(200, 169, 106, 0.04);
+}
+
+.balance-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.balance-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(247, 242, 230, 0.32);
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.flag-ae {
+  position: relative;
+  width: 44px;
+  height: 29px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(to bottom, #00732f 0 33.34%, #f7f2e6 33.34% 66.67%, #111111 66.67% 100%);
+  box-shadow: inset 0 0 0 1px rgba(247, 242, 230, 0.24);
+}
+
+.flag-ae::before {
   content: '';
   position: absolute;
-  width: 240px;
-  height: 240px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  top: -110px;
-  right: -70px;
+  inset: 0 auto 0 0;
+  width: 28%;
+  background: #ce1126;
 }
 
-.balance-label {
-  font-size: 12px;
-  font-weight: 800;
+.balance-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.balance-name {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.balance-sub {
+  font-size: 10.5px;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(247, 242, 230, 0.55);
 }
 
-.balance-value {
-  font-size: clamp(30px, 4vw, 40px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  margin-top: 10px;
-  position: relative;
+.balance-pill {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(169, 214, 193, 0.45);
+  background: rgba(169, 214, 193, 0.12);
+  color: #d7ecdf;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  flex-shrink: 0;
 }
 
-.balance-meta {
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.74);
-  margin-top: 6px;
+.balance-card--aed .balance-pill {
+  border-color: rgba(200, 169, 106, 0.55);
+  background: rgba(200, 169, 106, 0.12);
+  color: #ecd9b0;
+}
+
+.balance-figure {
   position: relative;
+  z-index: 1;
+  margin-top: auto;
+}
+
+.balance-caption {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 230, 0.6);
+}
+
+.balance-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.balance-currency {
+  font-size: 0.62em;
+  letter-spacing: 0.02em;
+  color: rgba(247, 242, 230, 0.72);
 }
 
 .balance-foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 18px;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.78);
+  align-items: center;
+  gap: 8px 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(247, 242, 230, 0.14);
+  font-size: 12px;
+  color: rgba(247, 242, 230, 0.66);
   position: relative;
+  z-index: 1;
+}
+
+.balance-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.55;
 }
 
 .quick-grid {

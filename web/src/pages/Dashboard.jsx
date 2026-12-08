@@ -37,10 +37,14 @@ export default function Dashboard() {
 
   return (
     <div className="stack">
-      <div className="page-head">
+      <div className="page-head dashboard-head">
         <div>
-          <h1 style={{ fontSize: 28 }}>Welcome back, {firstName}</h1>
-          <p>Your wallet is running in Sandbox mode. All money is simulated.</p>
+          <span className="eyebrow">Overview</span>
+          <h1 className="display">Balance dashboard</h1>
+          <p>
+            Welcome back, {firstName}. Your wallet is running in sandbox mode, so all money is
+            simulated.
+          </p>
         </div>
       </div>
 
@@ -80,12 +84,20 @@ export default function Dashboard() {
 
       <section className="card">
         <div className="card-head">
-          <h2>Recent activity</h2>
+          <h2 className="display-sm">Recent activity</h2>
           <Link to="/app/activity">View all</Link>
         </div>
 
         <div className="list">
-          {transactions.length === 0 ? <p className="empty">No activity yet.</p> : null}
+          {transactions.length === 0 ? (
+            <div className="empty-state">
+              <span className="empty-mark">
+                <Icon name="activity" size={20} />
+              </span>
+              <strong>No transactions yet</strong>
+              <span>Send money or add funds and your activity will appear here.</span>
+            </div>
+          ) : null}
           {transactions.map((transaction) => (
             <div className="list-row" key={transaction.id}>
               <span className={`list-badge ${transaction.direction === 'in' ? '' : 'out'}`}>
